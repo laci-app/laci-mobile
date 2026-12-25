@@ -11,6 +11,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
 import android.view.SubMenu;
 import android.view.View;
 import android.view.ViewGroup;
@@ -195,7 +196,7 @@ public class Main extends Screen {
         try {
             startActivityForResult(intent, what);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "HP ini tidak punya pemilih file", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "HP ini belum punya aplikasi file", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -221,7 +222,7 @@ public class Main extends Screen {
     }
 
     private void menu(View at) {
-        PopupMenu menu = new PopupMenu(this, at);
+        PopupMenu menu = new PopupMenu(this, at, Gravity.END);
         menu.getMenu().add(0, 1, 0, Link.name == null ? "Sambungkan laptop" : "Sambungkan laptop lain");
         if (Link.name != null) menu.getMenu().add(0, 2, 0, "Lupakan laptop ini");
         SubMenu looks = menu.getMenu().addSubMenu("Tampilan");
