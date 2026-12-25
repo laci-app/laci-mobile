@@ -2,6 +2,7 @@ package id.laci.hp;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -13,10 +14,16 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,6 +42,8 @@ public class Browse extends Screen {
     private int turn;
     private ListView list;
     private EditText search;
+    /** The first screen, when the laptop says what was opened lately. An older laptop does not. */
+    private View home;
     /** A file that waits for a place, below Android 10. */
     private String[] wanted = {"", "", ""};
 
@@ -49,9 +58,8 @@ public class Browse extends Screen {
             String name = item.optString("name"), path = item.optString("path"), about = item.optString("about");
             boolean folder = item.optBoolean("folder");
             Ui.fill(row, folder ? R.drawable.ic_folder : R.drawable.ic_file, name, about, false);
-            // "2,3 MB, 25 Des 09.30"; a search gives the folder instead.
-            int comma = about.indexOf(", ");
-            String size = asked.isEmpty() && comma > 0 ? about.substring(0, comma) : "";
+            // A search gives the folder instead.
+            String size = asked.isEmpty() ? size(about) : "";
             View.OnClickListener then = folder ? v -> go(path) : v -> fetch(path, name, size);
             Ui.act(row, folder ? 0 : R.drawable.ic_download, "Simpan " + name + " ke HP", then);
             row.setOnClickListener(then);
@@ -71,6 +79,7 @@ public class Browse extends Screen {
         list = findViewById(R.id.list);
         list.setClipToOutline(true);
         list.setAdapter(rows);
+        home = findViewById(R.id.home);
         search = findViewById(R.id.search);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -127,8 +136,9 @@ public class Browse extends Screen {
         int mine = ++turn;
         String where = at, query = query();
         good = false;
-        Ui.text(findViewById(R.id.title), at.isEmpty() ? "File di laptop" : at.substring(at.lastIndexOf('/') + 1));
-        search.setHint(at.isEmpty() ? "Cari file" : "Cari di folder ini");
+        Ui.text(findViewById(R.id.title), at.isEmpty() ? "File di laptop" : Laptop.last(at));
+        showPath();
+        search.setHint(at.isEmpty() ? "Cari di seluruh laptop" : "Cari di folder ini");
         // Most answers are there sooner, and then this would only flicker.
         clock.postDelayed(() -> { if (mine == turn && !good) show(new JSONArray(), query.isEmpty() ? "Membuka..." : "Mencari...", false); }, 400);
         Link.BACK.execute(() -> {
@@ -161,6 +171,11 @@ public class Browse extends Screen {
                 turn++;
                 good = news != null;
                 asked = query;
+                if (good && where.isEmpty() && query.isEmpty() && news.has("recent")) {
+                    show(new JSONArray(), "", false);
+                    showHome(news);
+                    return;
+                }
                 JSONArray found = good ? news.optJSONArray("items") : null;
                 if (found == null) found = new JSONArray();
                 String say = !good ? problem : found.length() == 0 ? (query.isEmpty() ? "Folder ini kosong." : "Tidak ketemu.")
@@ -176,9 +191,89 @@ public class Browse extends Screen {
         items = found;
         rows.notifyDataSetChanged();
         Ui.show(list, items.length() > 0);
+        Ui.show(home, false);
         Ui.text(findViewById(R.id.state), say);
         Ui.show(findViewById(R.id.state), !say.isEmpty());
         Ui.show(findViewById(R.id.again), failed);
+    }
+
+    /** What was opened lately, then the folders, and the drives last. */
+    private void showHome(JSONObject news) {
+        LinearLayout recent = findViewById(R.id.recent), drives = findViewById(R.id.drives);
+        GridLayout folders = findViewById(R.id.folders);
+        recent.removeAllViews();
+        folders.removeAllViews();
+        drives.removeAllViews();
+        for (JSONObject item : each(news, "recent")) {
+            String name = item.optString("name"), path = item.optString("path"), size = size(item.optString("about"));
+            View row = Ui.row(recent);
+            String folder = Laptop.last(path.substring(0, Math.max(0, path.lastIndexOf('/'))));
+            Ui.fill(row, R.drawable.ic_file, name, size + ", di " + folder, false);
+            View.OnClickListener then = v -> fetch(path, name, size);
+            Ui.act(row, R.drawable.ic_download, "Simpan " + name + " ke HP", then);
+            row.setOnClickListener(then);
+        }
+        List<JSONObject> places = each(news, "items");
+        places.addAll(each(news, "pins"));
+        for (JSONObject item : places) {
+            String name = item.optString("name"), path = item.optString("path");
+            View place;
+            if (path.endsWith(":")) {
+                place = Ui.row(drives);
+                Ui.fill(place, R.drawable.ic_drive, name, "", false);
+            } else {
+                place = LayoutInflater.from(this).inflate(R.layout.tile, folders, false);
+                ((TextView) place.findViewById(R.id.name)).setText(name);
+                folders.addView(place);
+            }
+            place.setOnClickListener(v -> go(path));
+        }
+        Ui.show(findViewById(R.id.recent_label), recent.getChildCount() > 0);
+        Ui.show(recent, recent.getChildCount() > 0);
+        Ui.show(findViewById(R.id.drives_label), drives.getChildCount() > 0);
+        Ui.show(drives, drives.getChildCount() > 0);
+        Ui.show(home, true);
+    }
+
+    private static List<JSONObject> each(JSONObject news, String key) {
+        List<JSONObject> all = new ArrayList<>();
+        JSONArray from = news.optJSONArray(key);
+        for (int i = 0; from != null && i < from.length(); i++) if (from.optJSONObject(i) != null) all.add(from.optJSONObject(i));
+        return all;
+    }
+
+    /** "2,3 MB" of "2,3 MB, 25 Des 09.30". */
+    private static String size(String about) {
+        int comma = about.indexOf(", ");
+        return comma > 0 ? about.substring(0, comma) : "";
+    }
+
+    /** Where we are, each part a way back. */
+    private void showPath() {
+        HorizontalScrollView path = findViewById(R.id.path);
+        LinearLayout parts = findViewById(R.id.parts);
+        parts.removeAllViews();
+        Ui.show(path, !at.isEmpty());
+        for (String step : Laptop.steps(at)) {
+            TextView part = (TextView) LayoutInflater.from(this).inflate(R.layout.part, parts, false);
+            part.setText(step.isEmpty() ? "Laptop" : Laptop.last(step));
+            if (step.equals(at)) {
+                part.setTextColor(getColor(R.color.fg));
+                part.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            } else {
+                part.setOnClickListener(v -> go(step));
+            }
+            if (!step.isEmpty()) {
+                TextView line = new TextView(this);
+                line.setText("/");
+                line.setTextColor(getColor(R.color.muted));
+                line.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                parts.addView(line);
+            }
+            parts.addView(part);
+        }
+        // The end matters most when it does not fit.
+        path.post(() -> path.scrollTo(parts.getWidth(), 0));
     }
 
     private void fetch(String path, String name, String size) {
