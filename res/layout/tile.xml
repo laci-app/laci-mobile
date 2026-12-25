@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_columnWeight="1"
+    android:layout_margin="4dp"
+    android:background="@drawable/second"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:paddingStart="14dp"
+    android:paddingEnd="12dp">
+
+    <ImageView android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/ic_folder" android:tint="@color/muted" />
+    <TextView android:id="@+id/name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:ellipsize="middle" android:singleLine="true" android:textColor="@color/fg" android:textSize="16sp" />
+</LinearLayout>
