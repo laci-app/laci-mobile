@@ -1,0 +1,25 @@
+# Hasil build
+*.apk
+*.aab
+*.idsig
+*.dex
+*.class
+/build/
+
+# Rahasia: jangan pernah masuk repo
+*.p12
+*.jks
+*.keystore
+*.pem
+*sandi*.txt
+local.properties
+.env
+.env.*
+
+# Editor dan Windows
+.gradle/
+.vscode/
+.idea/
+*.iml
+Thumbs.db
+desktop.ini
