@@ -22,6 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,12 +33,14 @@ import org.json.JSONObject;
 /** The folders of the laptop that this phone may see. Only looking and fetching: the laptop has no way in for more. */
 public class Browse extends Screen {
     private final Handler clock = new Handler(Looper.getMainLooper());
-    /** How far each folder was scrolled. */
-    private final Map<String, Integer> places = new HashMap<>();
+    /** How far each folder was scrolled: the first row, and where it starts. Also the results that Back goes to. */
+    private final Map<String, int[]> places = new HashMap<>();
     private volatile Laptop laptop;
     private JSONArray items = new JSONArray();
     /** "Documents/Surat", or empty for the start. */
     private String at = "", asked = "";
+    /** Searches that a folder was opened out of, three texts each: where, the words, and that folder. */
+    private ArrayList<String> searches = new ArrayList<>();
     private boolean good;
     private int turn;
     private ListView list;
@@ -60,7 +63,7 @@ public class Browse extends Screen {
             Ui.fill(row, folder ? R.drawable.ic_folder : R.drawable.ic_file, name, about, false);
             // A search gives the folder instead.
             String size = asked.isEmpty() ? size(about) : "";
-            View.OnClickListener then = folder ? v -> go(path) : v -> fetch(path, name, size);
+            View.OnClickListener then = folder ? v -> enter(path) : v -> fetch(path, name, size);
             Ui.act(row, folder ? 0 : R.drawable.ic_download, "Simpan " + name + " ke HP", then);
             row.setOnClickListener(then);
             return row;
@@ -75,6 +78,7 @@ public class Browse extends Screen {
         if (old != null) {
             at = old.getString("at", "");
             wanted = old.getStringArray("wanted");
+            searches = old.getStringArrayList("searches");
         }
         list = findViewById(R.id.list);
         list.setClipToOutline(true);
@@ -97,6 +101,7 @@ public class Browse extends Screen {
         super.onSaveInstanceState(out);
         out.putString("at", at);
         out.putStringArray("wanted", wanted);
+        out.putStringArrayList("searches", searches);
     }
 
     @Override protected void onResume() {
@@ -115,16 +120,43 @@ public class Browse extends Screen {
     private String query() { return search.getText().toString().trim(); }
 
     private void up() {
+        int last = searches.size() - 1;
         if (!query().isEmpty()) go(at);
-        else if (at.isEmpty()) finish();
+        else if (last > 0 && searches.get(last).equals(at)) {
+            at = searches.get(last - 2);
+            asked = "";
+            search.setText(searches.get(last - 1));
+            search.setSelection(search.length());
+            forget();
+            load();
+        } else if (at.isEmpty()) finish();
         else go(at.contains("/") ? at.substring(0, at.lastIndexOf('/')) : "");
     }
 
     private void go(String path) {
-        if (asked.isEmpty()) places.put(at, list.getFirstVisiblePosition());
+        if (asked.isEmpty()) places.put(at, place());
+        while (!searches.isEmpty() && !Laptop.within(path, searches.get(searches.size() - 1))) forget();
         at = path;
+        asked = "";
         search.setText("");
         load();
+    }
+
+    /** A folder out of the list. Out of results, Back comes here again. */
+    private void enter(String path) {
+        String from = at, words = asked;
+        if (!words.isEmpty()) places.put(from + "\n" + words, place());
+        go(path);
+        if (!words.isEmpty()) Collections.addAll(searches, from, words, path);
+    }
+
+    private void forget() {
+        searches.subList(searches.size() - 3, searches.size()).clear();
+    }
+
+    private int[] place() {
+        View first = list.getChildAt(0);
+        return new int[] {list.getFirstVisiblePosition(), first == null ? 0 : first.getTop()};
     }
 
     private void tick() {
@@ -161,7 +193,7 @@ public class Browse extends Screen {
             } catch (IOException e) {
                 error = Laptop.reason(e);
             } catch (JSONException e) {
-                error = "Jawaban laptop tidak dikenal. Cek Laci di laptop sudah yang terbaru.";
+                error = "Laci di laptop tidak cocok dengan versi di HP ini. Coba update dua-duanya.";
             }
             JSONObject news = all;
             String problem = error;
@@ -181,8 +213,9 @@ public class Browse extends Screen {
                 String say = !good ? problem : found.length() == 0 ? (query.isEmpty() ? "Folder ini kosong." : "Tidak ketemu.")
                         : news.optBoolean("more") ? "Masih ada yang lain. Ketik lebih lengkap." : "";
                 show(found, say, !good);
-                Integer place = query.isEmpty() ? places.get(where) : null;
-                list.setSelection(place == null ? 0 : place);
+                // The place in results counts once: the same words typed again start at the top.
+                int[] place = query.isEmpty() ? places.get(where) : places.remove(where + "\n" + query);
+                list.setSelectionFromTop(place == null ? 0 : place[0], place == null ? 0 : place[1]);
             });
         });
     }
@@ -286,7 +319,7 @@ public class Browse extends Screen {
         try {
             startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, name), 1);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "HP ini tidak punya pemilih file", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "HP ini belum punya aplikasi file", Toast.LENGTH_LONG).show();
         }
     }
 
