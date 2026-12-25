@@ -45,7 +45,7 @@ public class Send extends Screen {
         boolean unreadable = read(getIntent());
         if (uris.isEmpty()) {
             Ui.show(text, !unreadable);
-            Ui.text(findViewById(R.id.label), unreadable ? "File ini tidak bisa dibuka." : "Teks atau tautan");
+            Ui.text(findViewById(R.id.label), unreadable ? "File ini tidak bisa dibuka." : "Teks atau link");
             Ui.enable(findViewById(R.id.send), !unreadable);
         } else if (!started) names();
         if (old == null && (Link.name == null || Link.needsCode)) connect();
