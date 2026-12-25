@@ -2,6 +2,7 @@
 <resources>
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:windowDisablePreview">@bool/no_preview</item>
         <item name="android:colorBackground">@color/card</item>
         <item name="android:colorBackgroundFloating">@color/card</item>
         <item name="android:colorPrimary">@color/canvas</item>
