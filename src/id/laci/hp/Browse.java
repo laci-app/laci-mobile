@@ -1,6 +1,5 @@
 package id.laci.hp;
 
-import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Build;
@@ -24,7 +23,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /** The folders of the laptop that this phone may see. Only looking and fetching: the laptop has no way in for more. */
-public class Browse extends Activity {
+public class Browse extends Screen {
     private final Handler clock = new Handler(Looper.getMainLooper());
     /** How far each folder was scrolled. */
     private final Map<String, Integer> places = new HashMap<>();
