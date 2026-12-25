@@ -145,6 +145,15 @@ public class Coba {
         refused(404, "tidak ada lagi", () -> laptop.fetch(9, "x", out, d -> { }));
         check(laptop.list("Documents/Surat é", "").contains("daftar"), "folder");
         same(lastBody, KEY + "\nDocuments/Surat é\n");
+        // The first screen, from a laptop that says what was opened lately and from an older one.
+        same(laptop.list("", ""), first);
+        same(lastBody, KEY + "\n\n");
+        first = "{\"items\":[],\"more\":false}";
+        same(laptop.list("", ""), first);
+        same(Laptop.steps(""), Arrays.asList(""));
+        same(Laptop.steps("D:"), Arrays.asList("", "D:"));
+        same(Laptop.steps("D:/Surat é/2026"), Arrays.asList("", "D:", "D:/Surat é", "D:/Surat é/2026"));
+        same(Laptop.last("D:/Surat é") + Laptop.last("D:") + Laptop.last(""), "Surat éD:");
         laptop.list("", "undangan rapat");
         same(lastBody, KEY + "\n\nundangan rapat");
         ByteArrayOutputStream looked = new ByteArrayOutputStream();
@@ -170,6 +179,7 @@ public class Coba {
         }
     }
 
+    static volatile String first = "{\"items\":[],\"more\":false,\"recent\":[{\"name\":\"Surat é.txt\",\"path\":\"Documents/Surat é.txt\",\"about\":\"3 B, 25 Des 09.30\",\"folder\":false}],\"pins\":[]}";
     static volatile String greeting = "laci " + Laptop.VERSION + "\nLAPTOP-TES";
 
     static void serve(HttpExchange x) throws IOException {
@@ -200,7 +210,7 @@ public class Coba {
         if (path.equals("isi")) reply(x, 200, "{\"files\":[{\"name\":\"Laporan & é.txt\",\"size\":\"195 KB\"}],\"text\":\"\"}");
         else if (path.equals("lihat")) {
             lastBody = new String(x.getRequestBody().readAllBytes(), "UTF-8");
-            if (lastBody.startsWith(KEY + "\n")) reply(x, 200, "{\"daftar\":1}"); else reply(x, 403, "HP ini belum boleh melihat file.");
+            if (lastBody.startsWith(KEY + "\n")) reply(x, 200, lastBody.equals(KEY + "\n\n") ? first : "{\"daftar\":1}"); else reply(x, 403, "HP ini belum boleh melihat file.");
         } else if (path.startsWith("ambil/0?nama=") || path.equals("lihat-ambil")) {
             // Without a length: another version may do that.
             x.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"Laporan _ _.txt\"; filename*=UTF-8''Laporan%20%26%20%C3%A9.txt");
