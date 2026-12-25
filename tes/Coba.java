@@ -153,6 +153,8 @@ public class Coba {
         same(Laptop.steps(""), Arrays.asList(""));
         same(Laptop.steps("D:"), Arrays.asList("", "D:"));
         same(Laptop.steps("D:/Surat é/2026"), Arrays.asList("", "D:", "D:/Surat é", "D:/Surat é/2026"));
+        same(Laptop.within("D:/Surat", "D:/Surat") && Laptop.within("D:/Surat/2026", "D:/Surat"), true);
+        same(Laptop.within("D:/Surat lama", "D:/Surat") || Laptop.within("D:", "D:/Surat") || Laptop.within("", "D:/Surat"), false);
         same(Laptop.last("D:/Surat é") + Laptop.last("D:") + Laptop.last(""), "Surat éD:");
         laptop.list("", "undangan rapat");
         same(lastBody, KEY + "\n\nundangan rapat");
