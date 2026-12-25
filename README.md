@@ -11,7 +11,7 @@ Teman dari [Laci di laptop](https://github.com/laci-app/laci-desktop): kirim dan
 - **Bagikan ke Laci** dari aplikasi mana pun: foto, dokumen, video, teks.
 - **Ambil** file dan teks yang disiapkan di laptop.
 - **Foto dokumen**, luruskan, jadikan PDF di laptop.
-- **File di laptop:** buka folder dan drive laptop, cari, lalu ambil. Hanya baca, dan mati sampai dinyalakan di laptop.
+- **File di laptop:** file yang terakhir dibuka di laptop langsung tampil. Atau cari, atau buka folder dan drive, lalu ambil. Hanya baca, dan mati sampai dinyalakan di laptop.
 
 ## Memakai
 
