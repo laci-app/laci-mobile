@@ -30,9 +30,16 @@ public class Coba {
     static int pages, round;
 
     public static void main(String[] args) throws Exception {
-        if (args.length == 2) real(args[0], args[1]);
-        else fake(args[0]);
+        try {
+            if (args.length == 2) real(args[0], args[1]);
+            else fake(args[0]);
+        } catch (Throwable e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
         System.out.println("Semua cocok");
+        // Threads of the server may still wait, and the build with them.
+        System.exit(0);
     }
 
     static void fake(String store) throws Exception {
@@ -166,6 +173,8 @@ public class Coba {
     static volatile String greeting = "laci " + Laptop.VERSION + "\nLAPTOP-TES";
 
     static void serve(HttpExchange x) throws IOException {
+        // As the laptop does. This server hangs up without saying so, and the next question then went to a closed line.
+        x.getResponseHeaders().set("Connection", "close");
         String path = x.getRequestURI().toString();
         if (path.equals("/halo")) { reply(x, 200, greeting); return; }
         if (path.equals("/masuk")) {
