@@ -36,7 +36,7 @@
     <LinearLayout android:id="@+id/bottom" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="12dp">
         <Button android:id="@+id/send" style="@style/Primary" android:text="Kirim file" />
         <LinearLayout android:id="@+id/pair" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:baselineAligned="false">
-            <Button android:id="@+id/scan" style="@style/Second" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="Foto dokumen" />
+            <Button android:id="@+id/scan" style="@style/Second" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="Scan dokumen" />
             <Button android:id="@+id/write" style="@style/Second" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:text="Tulis teks" />
         </LinearLayout>
     </LinearLayout>
