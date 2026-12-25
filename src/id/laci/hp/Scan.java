@@ -84,7 +84,7 @@ public class Scan extends Screen {
         corners.setVisibility(step == PHOTO ? View.VISIBLE : View.INVISIBLE);
         Button first = findViewById(R.id.first), second = findViewById(R.id.second);
         first.setText(step == PHOTO ? "Pakai foto ini" : step == SENT ? "Jadikan PDF" : step == MADE ? "Selesai" : "Buka kamera");
-        second.setText(step == PHOTO ? "Foto ulang" : step == SENT ? "Tambah halaman" : "Foto dokumen lain");
+        second.setText(step == PHOTO ? "Foto ulang" : step == SENT ? "Tambah halaman" : "Scan dokumen lain");
         Ui.show(second, step != EMPTY);
         Ui.enable(first, !busy);
         Ui.enable(second, !busy);
