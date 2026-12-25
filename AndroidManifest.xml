@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="id.laci.hp">
+    <!-- None of these asks the user anything. The camera is another app, so it needs no permission here. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To use the Wi-Fi also when it has no internet, and to say so when it is off. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- So a large file still arrives when the screen goes off or another app is opened. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/tanpa_cadangan"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app"
+        android:supportsRtl="true"
+        android:theme="@style/App"
+        android:usesCleartextTraffic="false">
+
+        <activity android:name=".Main" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Send"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
+            android:exported="true"
+            android:label="@string/bagikan"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Connect"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Scan"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
+            android:exported="false" />
+
+        <!-- ponytail: Android 16 can still be told to use onBackPressed; an OnBackInvokedCallback when it no longer can. -->
+        <activity
+            android:name=".Browse"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
+            android:enableOnBackInvokedCallback="false"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service android:name=".Transfer" android:exported="false" android:foregroundServiceType="dataSync" />
+
+        <provider
+            android:name=".Photo"
+            android:authorities="id.laci.hp.foto"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
