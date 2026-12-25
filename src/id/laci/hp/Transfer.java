@@ -251,7 +251,7 @@ public class Transfer extends Service {
                     }
                 } catch (IOException e) {
                     if (job.stop) throw e;
-                    throw new Laptop.Refused(0, "File ini tidak bisa dibaca sampai habis.");
+                    throw new Laptop.Refused(0, "File ini gagal dibaca.");
                 }
                 size = copy.length();
             }
