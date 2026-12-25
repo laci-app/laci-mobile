@@ -135,8 +135,8 @@ final class Laptop {
         Matcher greeting = GREETING.matcher(answer(open(address, door, "/halo", 4000), 500));
         if (!greeting.matches()) throw strange();
         int theirs = Integer.parseInt(greeting.group(1));
-        if (theirs < VERSION) throw new Refused(0, "Laci di laptop versi lama. Perbarui dulu di laptop.");
-        if (theirs > VERSION) throw new Refused(0, "Laci di HP ini versi lama. Perbarui dulu di HP.");
+        if (theirs < VERSION) throw new Refused(0, "Laci di laptop masih versi lama. Update dulu di laptop.");
+        if (theirs > VERSION) throw new Refused(0, "Laci di HP ini masih versi lama. Update dulu di HP.");
     }
 
     /** Asks all neighbours of these own addresses at once. Takes about three seconds. */
@@ -273,7 +273,7 @@ final class Laptop {
     }
 
     private static IOException strange() {
-        return new Refused(0, "Jawaban laptop tidak dikenal. Cek Laci di laptop sudah yang terbaru.");
+        return new Refused(0, "Laci di laptop tidak cocok dengan versi di HP ini. Coba update dua-duanya.");
     }
 
     /** What the laptop offers, as JSON. */
@@ -293,6 +293,11 @@ final class Laptop {
         for (int i = path.indexOf('/'); i >= 0; i = path.indexOf('/', i + 1)) steps.add(path.substring(0, i));
         if (!path.isEmpty()) steps.add(path);
         return steps;
+    }
+
+    /** Whether `path` is this folder or something in it. */
+    static boolean within(String path, String folder) {
+        return path.equals(folder) || path.startsWith(folder + "/");
     }
 
     /** "Kantor" of "D:/Kantor", and "D:" of "D:". */
@@ -442,7 +447,7 @@ final class Laptop {
                 } catch (IOException | RuntimeException e) {
                     n = -1;
                 }
-                if (n < 0) throw new Refused(0, "File ini tidak bisa dibaca sampai habis.");
+                if (n < 0) throw new Refused(0, "File ini gagal dibaca.");
                 out.write(buffer, 0, n);
                 progress.at(done += n);
             }
