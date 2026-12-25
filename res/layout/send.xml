@@ -21,7 +21,7 @@
             <LinearLayout android:id="@+id/laptop" style="@style/Card" />
             <TextView android:id="@+id/label" style="@style/Label" android:accessibilityLiveRegion="polite" />
             <LinearLayout android:id="@+id/list" style="@style/Card" android:visibility="gone" />
-            <EditText android:id="@+id/text" style="@style/Field" android:gravity="top" android:hint="Tulis atau tempel teks atau tautan" android:inputType="textMultiLine|textCapSentences" android:minHeight="140dp" android:visibility="gone" />
+            <EditText android:id="@+id/text" style="@style/Field" android:gravity="top" android:hint="Tulis atau tempel teks atau link" android:inputType="textMultiLine|textCapSentences" android:minHeight="140dp" android:visibility="gone" />
             <TextView android:id="@+id/result" style="@style/Body" android:layout_marginTop="16dp" android:accessibilityLiveRegion="polite" android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
