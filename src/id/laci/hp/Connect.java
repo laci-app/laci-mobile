@@ -1,6 +1,5 @@
 package id.laci.hp;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,7 +16,7 @@ import java.io.IOException;
 import java.util.List;
 
 /** Finds a laptop and asks for its code. */
-public class Connect extends Activity {
+public class Connect extends Screen {
     /** The chosen laptop, null while choosing. */
     private String at, who;
     private boolean noWifi, busy;
