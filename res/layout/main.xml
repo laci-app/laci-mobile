@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="8dp">
+        <TextView android:id="@+id/title" style="@style/Head" android:layout_marginStart="0dp" android:accessibilityHeading="true" android:text="Laci" />
+        <ImageButton android:id="@+id/more" style="@style/IconButton" android:contentDescription="Pilihan lain" android:src="@drawable/ic_more" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="4dp">
+            <LinearLayout android:id="@+id/laptop" style="@style/Card" />
+            <TextView android:id="@+id/offered_label" style="@style/Label" android:text="Dari laptop" />
+            <LinearLayout android:id="@+id/offered" style="@style/Card" />
+            <TextView android:id="@+id/offered_none" style="@style/Body" android:text="Belum ada. File yang dipilih di laptop untuk HP ini muncul di sini." android:textColor="@color/muted" />
+            <LinearLayout android:id="@+id/note_card" style="@style/Card" android:layout_marginTop="8dp" android:padding="16dp" android:showDividers="none" android:visibility="gone">
+                <TextView android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="6" android:textColor="@color/fg" android:textSize="16sp" />
+                <Button android:id="@+id/copy" style="@style/Second" android:layout_marginTop="12dp" android:text="Salin teks" />
+            </LinearLayout>
+            <TextView android:id="@+id/jobs_label" style="@style/Label" android:text="Baru saja" android:visibility="gone" />
+            <LinearLayout android:id="@+id/jobs" style="@style/Card" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Near the thumb. -->
+    <LinearLayout android:id="@+id/bottom" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="12dp">
+        <Button android:id="@+id/send" style="@style/Primary" android:text="Kirim file" />
+        <LinearLayout android:id="@+id/pair" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:baselineAligned="false">
+            <Button android:id="@+id/scan" style="@style/Second" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="Foto dokumen" />
+            <Button android:id="@+id/write" style="@style/Second" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:text="Tulis teks" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
