@@ -286,6 +286,20 @@ final class Laptop {
         return answer(look("lihat", path, query), 16 << 20);
     }
 
+    /** The folders on the way to `path`, from the start: "", "D:", "D:/Kantor", "D:/Kantor/2026". */
+    static List<String> steps(String path) {
+        List<String> steps = new ArrayList<>();
+        steps.add("");
+        for (int i = path.indexOf('/'); i >= 0; i = path.indexOf('/', i + 1)) steps.add(path.substring(0, i));
+        if (!path.isEmpty()) steps.add(path);
+        return steps;
+    }
+
+    /** "Kantor" of "D:/Kantor", and "D:" of "D:". */
+    static String last(String path) {
+        return path.substring(path.lastIndexOf('/') + 1);
+    }
+
     /** The key goes along each time, because only some phones may look. */
     private HttpsURLConnection look(String what, String path, String query) throws IOException {
         byte[] bytes = (key + "\n" + path + "\n" + query).getBytes(StandardCharsets.UTF_8);
