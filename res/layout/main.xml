@@ -12,7 +12,8 @@
         android:gravity="center_vertical"
         android:paddingStart="20dp"
         android:paddingEnd="8dp">
-        <TextView android:id="@+id/title" style="@style/Head" android:layout_marginStart="0dp" android:accessibilityHeading="true" android:text="Laci" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:accessibilityHeading="true" android:contentDescription="Laci" android:src="@drawable/ic_logo" />
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageButton android:id="@+id/more" style="@style/IconButton" android:contentDescription="Pilihan lain" android:src="@drawable/ic_more" />
     </LinearLayout>
 
