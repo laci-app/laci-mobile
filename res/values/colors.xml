@@ -14,6 +14,8 @@
     <color name="accent">#0b63ce</color>
     <color name="accent_subtle">#d9e8fc</color>
     <bool name="light">true</bool>
+    <!-- Up to Android 11 its start screen only knows the colors of the phone, not the ones chosen in Laci. -->
+    <bool name="no_preview">true</bool>
     <!-- The black of the desktop icon, also in the dark. -->
     <color name="app_icon">#1b1b1b</color>
 </resources>
