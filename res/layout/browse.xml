@@ -17,12 +17,25 @@
     </LinearLayout>
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:focusableInTouchMode="true" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="4dp" android:paddingBottom="12dp">
-        <EditText android:id="@+id/search" style="@style/Field" android:hint="Cari file" android:imeOptions="actionSearch" android:importantForAutofill="no" android:inputType="text" android:maxLength="100" android:maxLines="1" />
+        <HorizontalScrollView android:id="@+id/path" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="-4dp" android:layout_marginBottom="4dp" android:scrollbars="none" android:visibility="gone">
+            <LinearLayout android:id="@+id/parts" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" />
+        </HorizontalScrollView>
+        <EditText android:id="@+id/search" style="@style/Field" android:hint="Cari di seluruh laptop" android:imeOptions="actionSearch" android:importantForAutofill="no" android:inputType="text" android:maxLength="100" android:maxLines="1" />
         <TextView android:id="@+id/state" style="@style/Body" android:layout_marginTop="16dp" android:accessibilityLiveRegion="polite" android:textColor="@color/muted" android:visibility="gone" />
         <Button android:id="@+id/again" style="@style/Second" android:layout_marginTop="16dp" android:text="Coba lagi" android:visibility="gone" />
         <!-- As high as its rows, and no higher than what is left. -->
         <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="12dp" android:layout_weight="1">
             <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card" android:divider="@drawable/line" android:dividerHeight="1dp" android:listSelector="@android:color/transparent" android:visibility="gone" />
+            <ScrollView android:id="@+id/home" android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/recent_label" style="@style/Label" android:accessibilityHeading="true" android:paddingTop="4dp" android:text="Terakhir dibuka di laptop" />
+                    <LinearLayout android:id="@+id/recent" style="@style/Card" />
+                    <TextView style="@style/Label" android:accessibilityHeading="true" android:paddingTop="20dp" android:paddingBottom="4dp" android:text="Folder" />
+                    <GridLayout android:id="@+id/folders" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="-4dp" android:layout_marginEnd="-4dp" android:columnCount="2" />
+                    <TextView android:id="@+id/drives_label" style="@style/Label" android:accessibilityHeading="true" android:paddingTop="20dp" android:text="Drive" />
+                    <LinearLayout android:id="@+id/drives" style="@style/Card" />
+                </LinearLayout>
+            </ScrollView>
         </FrameLayout>
         <LinearLayout android:id="@+id/job" style="@style/Card" android:layout_marginTop="12dp" android:visibility="gone" />
     </LinearLayout>
