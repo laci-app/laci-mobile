@@ -1,6 +1,5 @@
 package id.laci.hp;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -12,6 +11,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.SubMenu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -26,7 +26,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /** The one main screen: the laptop, what it offers, and below the things to do. */
-public class Main extends Activity {
+public class Main extends Screen {
     private static final int PICK = 1, SAVE = 2;
 
     private final Handler clock = new Handler(Looper.getMainLooper());
@@ -224,8 +224,16 @@ public class Main extends Activity {
         PopupMenu menu = new PopupMenu(this, at);
         menu.getMenu().add(0, 1, 0, Link.name == null ? "Sambungkan laptop" : "Sambungkan laptop lain");
         if (Link.name != null) menu.getMenu().add(0, 2, 0, "Lupakan laptop ini");
+        SubMenu looks = menu.getMenu().addSubMenu("Tampilan");
+        looks.add(1, 10 + PHONE, 0, "Ikut HP");
+        looks.add(1, 10 + LIGHT, 0, "Terang");
+        looks.add(1, 10 + DARK, 0, "Gelap");
+        looks.setGroupCheckable(1, true, true);
+        looks.findItem(10 + chosen(this)).setChecked(true);
         menu.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == 1) startActivity(new Intent(this, Connect.class));
+            if (item.hasSubMenu()) return false;
+            if (item.getItemId() >= 10) choose(item.getItemId() - 10);
+            else if (item.getItemId() == 1) startActivity(new Intent(this, Connect.class));
             else new AlertDialog.Builder(this).setTitle("Lupakan " + Link.name + "?").setMessage("Untuk menyambungkan lagi nanti perlu kode dari laptop.")
                     .setNegativeButton("Batal", null)
                     .setPositiveButton("Lupakan", (dialog, which) -> { Link.forget(this); laptop = null; look(false); })
