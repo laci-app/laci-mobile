@@ -1,6 +1,5 @@
 package id.laci.hp;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** What another app shares, or a text to write. Nothing leaves before the button is pressed. */
-public class Send extends Activity {
+public class Send extends Screen {
     private static final int CONNECT = 1, MOST_NAMES = 60;
 
     private final Handler clock = new Handler(Looper.getMainLooper());
