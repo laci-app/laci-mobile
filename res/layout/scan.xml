@@ -13,7 +13,7 @@
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
         <ImageButton android:id="@+id/back" style="@style/IconButton" android:contentDescription="Kembali" android:src="@drawable/ic_back" />
-        <TextView android:id="@+id/title" style="@style/Head" android:layout_marginStart="4dp" android:accessibilityHeading="true" android:text="Foto dokumen" />
+        <TextView android:id="@+id/title" style="@style/Head" android:layout_marginStart="4dp" android:accessibilityHeading="true" android:text="Scan dokumen" />
     </LinearLayout>
     <TextView android:id="@+id/state" style="@style/Body" android:accessibilityLiveRegion="polite" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="8dp" />
     <id.laci.hp.Corners android:id="@+id/corners" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:contentDescription="Foto dengan empat titik di sudut kertas" />
