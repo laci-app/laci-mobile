@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From ui/theme.slint. No other colors. -->
+<resources>
+    <color name="canvas">#121212</color>
+    <color name="card">#1b1b1b</color>
+    <color name="hover">#262626</color>
+    <color name="active">#333333</color>
+    <color name="line">#303030</color>
+    <color name="line_strong">#767676</color>
+    <color name="fg">#ececec</color>
+    <color name="muted">#a3a3a3</color>
+    <color name="primary_fg">#1b1b1b</color>
+    <color name="danger">#ff9186</color>
+    <color name="accent">#72aef8</color>
+    <color name="accent_subtle">#20364f</color>
+    <bool name="light">false</bool>
+</resources>
