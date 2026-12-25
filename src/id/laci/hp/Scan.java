@@ -1,6 +1,5 @@
 package id.laci.hp;
 
-import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
@@ -21,7 +20,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /** Photographs a paper, page by page. The laptop straightens the pages and makes the PDF. */
-public class Scan extends Activity {
+public class Scan extends Screen {
     private static final int EMPTY = 0, PHOTO = 1, SENT = 2, MADE = 3;
     /** Enough for sharp letters on A4. */
     private static final int LONGEST = 2600;
