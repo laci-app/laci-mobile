@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ic_app without the room that a launcher icon needs around it. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="36dp" android:height="35.25dp" android:viewportWidth="48" android:viewportHeight="47">
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="26dp" android:height="25.46dp" android:viewportWidth="48" android:viewportHeight="47">
     <group android:translateX="-8" android:translateY="-9">
         <path android:fillColor="#a3a3a3" android:pathData="M22 11h20a3 3 0 0 1 3 3v2H19v-2a3 3 0 0 1 3 -3z" />
         <path android:fillColor="#72aef8" android:pathData="M18 19h28a3 3 0 0 1 3 3v7H15v-7a3 3 0 0 1 3 -3z" />
