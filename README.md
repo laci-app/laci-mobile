@@ -19,6 +19,8 @@ Teman dari [Laci di laptop](https://github.com/laci-app/laci-desktop): kirim dan
 2. Di laptop buka Laci, **Kirim lewat HP atau laptop**.
 3. Di HP pilih laptopnya, lalu ketik kode 6 angka. Cukup sekali.
 
+Tampilan terang atau gelap mengikuti HP. Bisa dipilih sendiri di titik tiga, **Tampilan**.
+
 Perlu Android 8 atau lebih baru. Baru diuji di POCO X3 Pro (Android 12).
 
 ## Keamanan
