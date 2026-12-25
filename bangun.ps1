@@ -1,7 +1,7 @@
 # Membuat laci-hp.apk tanpa Gradle dan tanpa unduhan: Android SDK dan JDK 17 saja.
 # Pakai: powershell -ExecutionPolicy Bypass -File bangun.ps1
 $ErrorActionPreference = 'Stop'
-$version = '0.4.4'; $code = 10
+$version = '0.4.5'; $code = 11
 $sdk = "$env:LOCALAPPDATA\Android\Sdk"
 $tools = "$sdk\build-tools\36.0.0"
 $android = "$sdk\platforms\android-36\android.jar"
